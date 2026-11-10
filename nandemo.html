@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>何でもハウス | 88番ゲート</title>
+<meta name="description" content="61種類のミニゲームが遊べる、88番ゲートの看板コンテンツ。ミニゲーム一覧と遊び方。">
+<meta property="og:title" content="何でもハウス | 88番ゲート">
+<meta property="og:description" content="61種類のミニゲームが遊べる、88番ゲートの看板コンテンツ。ミニゲーム一覧と遊び方。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://applepants88.github.io/88gate/assets/mascot.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="40" height="40"><span>88番ゲート</span></a>
+    <nav class="nav" aria-label="メニュー">
+      <a href="index.html">トップ</a><a href="nandemo.html" aria-current="page">何でもハウス</a><a href="life.html">生活サーバー</a><a href="items.html">アイテム図鑑</a>
+      <a class="btn discord small" href="https://discord.gg/DU7TWrMWDf" target="_blank" rel="noopener">Discordに参加</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="pagehead">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">トップ</a> / 何でもハウス</p>
+      <h1>何でもハウス</h1>
+      <p class="lead">61種類のミニゲームがひとつに詰まった、88番ゲートの看板コンテンツです。投票で次のゲームが決まり、短い時間で次々に遊べます。</p>
+    </div>
+  </section>
+  <div class="ground" aria-hidden="true"></div>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>遊び方</h2>
+      <div class="cols">
+        <article class="game">
+          <span class="tag">みんなで</span>
+          <h3>投票で決まる</h3>
+          <p>候補の中から遊びたいゲームに投票。票が集まったゲームがすぐに始まります。イベントの時間はここに一番人が集まります。</p>
+        </article>
+        <article class="game">
+          <span class="tag cmd">/party</span>
+          <h3>パーティー</h3>
+          <p>仲間を招待して自分たちだけの部屋を作り、好きなゲームを選んで遊べます。イベントの時間外でも、友達が集まればいつでも始められます。</p>
+        </article>
+        <article class="game">
+          <span class="tag cmd">/ffa</span>
+          <h3>FFA</h3>
+          <p>専用のワールドで自由に戦える常設の対戦場。ゲームの合間や、人が少ない時間でも遊べます。</p>
+        </article>
+        <article class="game">
+          <span class="tag cmd">/duel</span>
+          <h3>Duel</h3>
+          <p>相手を指名して1対1で勝負。装備を自分で組めるカスタムキットに対応しています。</p>
+        </article>
+        <article class="game">
+          <span class="tag">やりこみ</span>
+          <h3>ポイントと演出</h3>
+          <p>遊ぶとポイントが貯まり、ランキングに名前が載ります。敵を倒したときの演出(キルエフェクト)も選べます。</p>
+        </article>
+        <article class="game">
+          <span class="tag">対応</span>
+          <h3>統合版でも遊べる</h3>
+          <p>スマホやSwitchなど統合版のプレイヤーも、Java版の人と同じ部屋で一緒に遊べます。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="list">
+    <div class="wrap">
+      <h2>ミニゲーム一覧</h2>
+      <p class="intro">ジャンルを押すと絞り込めます。「パーティー専用」は、パーティーを作ると遊べるゲームです。</p>
+      <div class="chips" id="genre-chips" role="group" aria-label="ジャンルで絞り込み"><button class="chip" type="button" aria-pressed="true" data-g="all">すべて</button><button class="chip" type="button" aria-pressed="false" data-g="0">バトル 9</button><button class="chip" type="button" aria-pressed="false" data-g="1">チーム戦 13</button><button class="chip" type="button" aria-pressed="false" data-g="2">鬼ごっこ・かくれんぼ 9</button><button class="chip" type="button" aria-pressed="false" data-g="3">人狼・推理 3</button><button class="chip" type="button" aria-pressed="false" data-g="4">サバイバル・脱出 10</button><button class="chip" type="button" aria-pressed="false" data-g="5">レース・アスレ 4</button><button class="chip" type="button" aria-pressed="false" data-g="6">さがす・あつめる 10</button><button class="chip" type="button" aria-pressed="false" data-g="7">練習 3</button></div>
+      <p class="count" id="game-count">61種類を表示中</p>
+      <div class="games" id="game-list">
+        <article class="game" data-genre="0">
+          <span class="tag">バトル</span>
+          <h3>toys乱闘</h3>
+          <p>ランダムな装備で乱闘。制限時間内に最多キルをした人が勝ち。</p>
+          <div class="facts"><span>2人から</span><span>約5分</span></div>
+        </article>
+        <article class="game" data-genre="0">
+          <span class="tag">バトル</span>
+          <h3>キングオブザヒル</h3>
+          <p>光るエリアに1人だけでいると毎秒+1点。エリアは移動する。倒すと+3点、先に目標点か最多得点で勝ち。</p>
+          <div class="facts"><span>2人から</span><span>約5分</span></div>
+        </article>
+        <article class="game" data-genre="0">
+          <span class="tag">バトル</span>
+          <h3>クイックショット</h3>
+          <p>フックショットで飛び回り、6連リボルバーで撃ち合え。ヒット・キル・アシストでスコアが増え、デスで減る。</p>
+          <div class="facts"><span>2人から</span><span>約3分</span></div>
+        </article>
+        <article class="game" data-genre="0">
+          <span class="tag">バトル</span>
+          <h3>ターゲット暗殺</h3>
+          <p>自分の標的だけを狙って倒せ。狙われてもいる。標的を倒すと+2点、点が多い人の勝ち。</p>
+          <div class="facts"><span>3人から</span><span>約4分</span></div>
+        </article>
+        <article class="game" data-genre="0">
+          <span class="tag">バトル</span>
+          <h3>ビンゴPVP</h3>
+          <p>4色対抗で5×5のビンゴシートのアイテムを集める。ラインで加点、倒すと持ち物の半分を奪える。</p>
+          <div class="facts"><span>4人から</span><span>約7分</span></div>
+        </article>
+        <article class="game" data-genre="0">
+          <span class="tag">バトル</span>
+          <h3>ランダマイザー</h3>
+          <p>一定秒ごとにランダムなアイテムが配られる。最後の1人が勝ち。</p>
+          <div class="facts"><span>2人から</span><span>約10分</span></div>
+        </article>
+        <article class="game" data-genre="0">
+          <span class="tag">バトル</span>
+          <h3>ランダム装備バトル</h3>
+          <p>ランダムな防具と武器・スキル・消耗品で戦う。倒すと消耗品が増え、最多キルで勝ち。</p>
+          <div class="facts"><span>2人から</span><span>約5分</span></div>
+        </article>
+        <article class="game" data-genre="0">
+          <span class="tag">バトル</span>
+          <h3>爆裂ノックバック相撲</h3>
+          <p>殴られるほど%が溜まって吹っ飛びやすくなる乱闘。%が上限に達する(か場外へ落ちる)と脱落、最後の1人が勝ち。</p>
+          <div class="facts"><span>2人から</span><span>約5分</span></div>
+        </article>
+        <article class="game" data-genre="0">
+          <span class="tag">バトル</span>
+          <h3>簡易Bolt</h3>
+          <p>当たれば即死の弓で撃ち合い。矢は無限だが1発ごとに装填が必要。目標キル数を先に取った人の勝ち。</p>
+          <div class="facts"><span>2人から</span><span>約4分</span><span class="party">パーティー専用</span></div>
+        </article>
+        <article class="game" data-genre="1">
+          <span class="tag">チーム戦</span>
+          <h3>サッカー</h3>
+          <p>赤 vs 青。ダッシュ・ジャンプ・蹴りの強さを使い分けてゴールを奪い合う。左クリックで蹴る。</p>
+          <div class="facts"><span>2人から</span><span>約5分</span><span class="party">パーティー専用</span></div>
+        </article>
+        <article class="game" data-genre="1">
+          <span class="tag">チーム戦</span>
+          <h3>スカイブロック耐久</h3>
+          <p>小さな浮島から資源を集めて島を大きく育てよう。橋をかけて奪い合い。時間切れで一番大きい島が勝ち。</p>
+          <div class="facts"><span>2人から</span><span>約15分</span></div>
+        </article>
+        <article class="game" data-genre="1">
+          <span class="tag">チーム戦</span>
+          <h3>スナイパー戦</h3>
+          <p>弓とクロスボウだけの赤vs青。塔や遮蔽物を使ってヘッドショットを狙え。</p>
+          <div class="facts"><span>2人から</span><span>約7分</span></div>
+        </article>
+        <article class="game" data-genre="1">
+          <span class="tag">チーム戦</span>
+          <h3>タワーディフェンス対戦</h3>
+          <p>赤vs青。モブを買って相手のコアへ送り込み、タワーで迎え撃つ。先に相手のコアを壊した方の勝ち。</p>
+          <div class="facts"><span>2人から</span><span>約12分</span></div>
+        </article>
+        <article class="game" data-genre="1">
+          <span class="tag">チーム戦</span>
+          <h3>チーム対抗戦</h3>
+          <p>地形を壊し置きできるチームPvP。生き残ったチームが勝ち。</p>
+          <div class="facts"><span>4人から</span><span>約8分</span></div>
+        </article>
+        <article class="game" data-genre="1">
+          <span class="tag">チーム戦</span>
+          <h3>トレジャーハント戦</h3>
+          <p>埋まった宝をコンパスで探してシャベルで掘り、拠点へ持ち帰ろう。持っている人を倒せば宝を奪える。</p>
+          <div class="facts"><span>2人から</span><span>約7分</span></div>
+        </article>
+        <article class="game" data-genre="1">
+          <span class="tag">チーム戦</span>
+          <h3>ベッドウォーズ</h3>
+          <p>奈落に浮かぶ島でチーム戦。鉱石で装備を買い、ベッドを守って敵のベッドを壊す。ベッドが無いと復活できない。</p>
+          <div class="facts"><span>2人から</span><span>約15分</span></div>
+        </article>
+        <article class="game" data-genre="1">
+          <span class="tag">チーム戦</span>
+          <h3>ベッドウォーズ(本家)</h3>
+          <p>専用の島マップでチーム戦。鉱石でショップから装備を買い、強化とトラップでベッドを守り、敵のベッドを壊して最後の1チームに。</p>
+          <div class="facts"><span>2人から</span><span>約30分</span><span class="party">パーティー専用</span></div>
+        </article>
+        <article class="game" data-genre="1">
+          <span class="tag">チーム戦</span>
+          <h3>ペイント陣取り</h3>
+          <p>歩いた床と雪玉が当たった所を自分の色に塗る。最も広く塗った色が勝ち。</p>
+          <div class="facts"><span>2人から</span><span>約3分</span></div>
+        </article>
+        <article class="game" data-genre="1">
+          <span class="tag">チーム戦</span>
+          <h3>ミニアンニ</h3>
+          <p>赤と青に分かれ、クラスの装備で連打PvP。相手のネクサス(エンドストーン)を20回叩けば勝ち。</p>
+          <div class="facts"><span>2人から</span><span>約7分</span></div>
+        </article>
+        <article class="game" data-genre="1">
+          <span class="tag">チーム戦</span>
+          <h3>ミニ戦争</h3>
+          <p>赤vs青の拠点占領戦。4つの兵科、戦車とヘリで3つの拠点とチケットを奪い合う本格戦。</p>
+          <div class="facts"><span>4人から</span><span>約15分</span></div>
+        </article>
+        <article class="game" data-genre="1">
+          <span class="tag">チーム戦</span>
+          <h3>旗取り</h3>
+          <p>敵の旗を持ち帰って点を取る2チーム戦。旗を持った人が倒れると旗は戻る。</p>
+          <div class="facts"><span>4人から</span><span>約7分</span></div>
+        </article>
+        <article class="game" data-genre="1">
+          <span class="tag">チーム戦</span>
+          <h3>納品合戦</h3>
+          <p>赤と青に分かれ、集めたアイテムを自陣の納品ボックスへ。制限時間内に個数が多いチームの勝ち。</p>
+          <div class="facts"><span>4人から</span><span>約5分</span></div>
+        </article>
+        <article class="game" data-genre="2">
+          <span class="tag">鬼ごっこ・かくれんぼ</span>
+          <h3>かくれんぼ</h3>
+          <p>ブロックに変身して隠れろ。鬼に見つかったら負け。</p>
+          <div class="facts"><span>2人から</span></div>
+        </article>
+        <article class="game" data-genre="2">
+          <span class="tag">鬼ごっこ・かくれんぼ</span>
+          <h3>だるまさんが転んだ鬼ごっこ</h3>
+          <p>逃げる側は少数。振り向くと(右クリック・CTあり)視界の鬼が固まる。</p>
+          <div class="facts"><span>3人から</span><span>約4分</span></div>
+        </article>
+        <article class="game" data-genre="2">
+          <span class="tag">鬼ごっこ・かくれんぼ</span>
+          <h3>ゾンビ感染</h3>
+          <p>感染者に殴られると感染して仲間になる。最後まで生き残った人が勝ち。</p>
+          <div class="facts"><span>3人から</span><span>約5分</span></div>
+        </article>
+        <article class="game" data-genre="2">
+          <span class="tag">鬼ごっこ・かくれんぼ</span>
+          <h3>ハイスト</h3>
+          <p>泥棒は金庫を破って宝をアジトへ。警備は泥棒を殴って捕まえろ。</p>
+          <div class="facts"><span>3人から</span><span>約6分</span></div>
+        </article>
+        <article class="game" data-genre="2">
+          <span class="tag">鬼ごっこ・かくれんぼ</span>
+          <h3>ホットポテト</h3>
+          <p>爆弾を持ったら爆発前に誰かを殴って渡せ。爆発したら脱落、最後の1人が勝ち。</p>
+          <div class="facts"><span>3人から</span><span>約10分</span></div>
+        </article>
+        <article class="game" data-genre="2">
+          <span class="tag">鬼ごっこ・かくれんぼ</span>
+          <h3>ミニ隠れ</h3>
+          <p>隠れる側は極小に。隙間に潜め。鬼に攻撃されたら脱落。</p>
+          <div class="facts"><span>3人から</span><span>約5分</span></div>
+        </article>
+        <article class="game" data-genre="2">
+          <span class="tag">鬼ごっこ・かくれんぼ</span>
+          <h3>弓氷鬼</h3>
+          <p>鬼の矢に当たると凍る。仲間が近くでスニークすると解凍。全員凍ったら鬼の勝ち。</p>
+          <div class="facts"><span>3人から</span><span>約4分</span></div>
+        </article>
+        <article class="game" data-genre="2">
+          <span class="tag">鬼ごっこ・かくれんぼ</span>
+          <h3>擬態人々</h3>
+          <p>NPCの群れに全員が紛れる。鬼は本物を見つけて殴れ。逃げる側はNPCのように動き続けろ。</p>
+          <div class="facts"><span>3人から</span><span>約4分</span></div>
+        </article>
+        <article class="game" data-genre="2">
+          <span class="tag">鬼ごっこ・かくれんぼ</span>
+          <h3>鬼ごっこ</h3>
+          <p>鬼から逃げ切れ。捕まったら鬼になる(増え鬼)</p>
+          <div class="facts"><span>2人から</span></div>
+        </article>
+        <article class="game" data-genre="3">
+          <span class="tag">人狼・推理</span>
+          <h3>役職人狼</h3>
+          <p>31種の役職がある本格人狼。夜の行動・昼の能力・投票で、最後に勝つ陣営を決める。</p>
+          <div class="facts"><span>5人から</span></div>
+        </article>
+        <article class="game" data-genre="3">
+          <span class="tag">人狼・推理</span>
+          <h3>指名使命</h3>
+          <p>本に書かれた使命を果たして10秒耐えた順に勝ち。殺してはならない人を殺すと自分が死ぬ。</p>
+          <div class="facts"><span>3人から</span><span>約10分</span></div>
+        </article>
+        <article class="game" data-genre="3">
+          <span class="tag">人狼・推理</span>
+          <h3>簡易人狼</h3>
+          <p>人狼・共犯(人狼を知っている)・村人・占い・霊能・ジャッカル。最後に残った陣営の勝ち。</p>
+          <div class="facts"><span>5人から</span></div>
+        </article>
+        <article class="game" data-genre="4">
+          <span class="tag">サバイバル・脱出</span>
+          <h3>TNTラン</h3>
+          <p>踏んだ足元が消えていく空中の床を走れ。最後まで落ちなかった人が勝ち。</p>
+          <div class="facts"><span>2人から</span><span>約5分</span></div>
+        </article>
+        <article class="game" data-genre="4">
+          <span class="tag">サバイバル・脱出</span>
+          <h3>ウェーブ防衛</h3>
+          <p>押し寄せるモンスターを弓で撃ち抜く協力戦。倒れた仲間は近くでスニークして救助。</p>
+          <div class="facts"><span>1人でも遊べる</span><span>約30分</span></div>
+        </article>
+        <article class="game" data-genre="4">
+          <span class="tag">サバイバル・脱出</span>
+          <h3>スプリーフ</h3>
+          <p>即時破壊のシャベルで雪の床を掘って、相手を落とせ。雪玉で吹き飛ばしもできる。最後まで残った人の勝ち。</p>
+          <div class="facts"><span>2人から</span><span>約4分</span><span class="party">パーティー専用</span></div>
+        </article>
+        <article class="game" data-genre="4">
+          <span class="tag">サバイバル・脱出</span>
+          <h3>ゾゾンビッズ</h3>
+          <p>無限に増えるウェーブのゾンビサバイバル。銃・スキル・パークを買って、全滅するまで戦う。しゃがみで蘇生。</p>
+          <div class="facts"><span>1人でも遊べる</span></div>
+        </article>
+        <article class="game" data-genre="4">
+          <span class="tag">サバイバル・脱出</span>
+          <h3>ブロックパーティー</h3>
+          <p>お題の色以外の床が消える。その色に乗って耐え抜け。</p>
+          <div class="facts"><span>2人から</span><span>約10分</span></div>
+        </article>
+        <article class="game" data-genre="4">
+          <span class="tag">サバイバル・脱出</span>
+          <h3>ホラー脱出</h3>
+          <p>暗い館で鍵を集めて出口を開け、ゴーストに捕まる前に脱出しろ。</p>
+          <div class="facts"><span>3人から</span><span>約5分</span></div>
+        </article>
+        <article class="game" data-genre="4">
+          <span class="tag">サバイバル・脱出</span>
+          <h3>マンハント</h3>
+          <p>逃走者はエンダードラゴンを倒す(ネザーINモードではネザーに入る)と勝ち。ハンターは追跡コンパスで逃走者を全員倒せば勝ち。通常のワールドで遊ぶ。</p>
+          <div class="facts"><span>2人から</span><span>約45分</span><span class="party">パーティー専用</span></div>
+        </article>
+        <article class="game" data-genre="4">
+          <span class="tag">サバイバル・脱出</span>
+          <h3>壁抜け(Hole in the Wall)</h3>
+          <p>迫る壁の穴に合わせて立ち位置を決めろ。壁に触れたら脱落、1枚抜けるごとに1点。BGM付き。</p>
+          <div class="facts"><span>1人でも遊べる</span><span>約5分</span><span class="party">パーティー専用</span></div>
+        </article>
+        <article class="game" data-genre="4">
+          <span class="tag">サバイバル・脱出</span>
+          <h3>大災害</h3>
+          <p>次々に起きる災害を生き延びろ。地形は壊れ、長引くと下から溶岩が上がり、空(y200)からも溶岩が降ってくる。</p>
+          <div class="facts"><span>2人から</span><span>約15分</span></div>
+        </article>
+        <article class="game" data-genre="4">
+          <span class="tag">サバイバル・脱出</span>
+          <h3>火災</h3>
+          <p>館が木造になり、溶岩から燃え広がる。燃えたら即脱落。逃げ延びて最後まで生き残れ。</p>
+          <div class="facts"><span>2人から</span><span>約8分</span></div>
+        </article>
+        <article class="game" data-genre="5">
+          <span class="tag">レース・アスレ</span>
+          <h3>エリトラ輪くぐり</h3>
+          <p>エリトラで空の光る輪を順番にくぐってゴールへ。ロケット花火で加速、中心を通るとボーナス。</p>
+          <div class="facts"><span>1人でも遊べる</span><span>約5分</span></div>
+        </article>
+        <article class="game" data-genre="5">
+          <span class="tag">レース・アスレ</span>
+          <h3>カートレース</h3>
+          <p>氷の上を走る専用カートで周回レース。加速板とニトロで高速に。スタートラインを3回通ったらゴール。</p>
+          <div class="facts"><span>1人でも遊べる</span><span>約8分</span><span class="party">パーティー専用</span></div>
+        </article>
+        <article class="game" data-genre="5">
+          <span class="tag">レース・アスレ</span>
+          <h3>パルクール競争</h3>
+          <p>上空のパルクールコースを駆け抜けろ。落ちてもチェックポイントから再開、先にゴールした人が勝ち。</p>
+          <div class="facts"><span>2人から</span><span>約5分</span></div>
+        </article>
+        <article class="game" data-genre="5">
+          <span class="tag">レース・アスレ</span>
+          <h3>ブリッジレース</h3>
+          <p>限られた羊毛でレーンの虚空に橋をかけてゴールへ。落ちたらスタートからやり直し。</p>
+          <div class="facts"><span>2人から</span><span>約4分</span></div>
+        </article>
+        <article class="game" data-genre="6">
+          <span class="tag">さがす・あつめる</span>
+          <h3>まねっこ部屋</h3>
+          <p>お題の家具を館から探して、先にそばへ着いた人が得点。合計が多い人が勝ち。</p>
+          <div class="facts"><span>2人から</span><span>約10分</span></div>
+        </article>
+        <article class="game" data-genre="6">
+          <span class="tag">さがす・あつめる</span>
+          <h3>カジノ広場</h3>
+          <p>チップを持ってカジノへ。スロット・ルーレット・ブラックジャックで増やして、制限時間終了時のチップ数で勝負。ジャックポットの総取りを狙え(チップは試合内だけ)</p>
+          <div class="facts"><span>1人でも遊べる</span><span>約8分</span></div>
+        </article>
+        <article class="game" data-genre="6">
+          <span class="tag">さがす・あつめる</span>
+          <h3>ビルドバトル</h3>
+          <p>お題に沿って自分の区画に建築。みんなで星5段階で採点して合計点で勝負。</p>
+          <div class="facts"><span>2人から</span></div>
+        </article>
+        <article class="game" data-genre="6">
+          <span class="tag">さがす・あつめる</span>
+          <h3>ピッグパンチ</h3>
+          <p>会場のどこかに光る豚が現れる。最初に殴った人が+1点、7ラウンドで一番多い人の勝ち。</p>
+          <div class="facts"><span>2人から</span></div>
+        </article>
+        <article class="game" data-genre="6">
+          <span class="tag">さがす・あつめる</span>
+          <h3>借り物競争</h3>
+          <p>お題のアイテムを集めて納品箱に入れた順に勝ち。建物は壊せるしチェストも開けられる。動物も少し湧く。</p>
+          <div class="facts"><span>2人から</span><span>約10分</span></div>
+        </article>
+        <article class="game" data-genre="6">
+          <span class="tag">さがす・あつめる</span>
+          <h3>偽物探し</h3>
+          <p>館の家具に混ざった「似て非なる偽物」を叩いて見つけろ。本物を叩くと減点、一番多く見つけた人の勝ち。</p>
+          <div class="facts"><span>2人から</span><span>約4分</span></div>
+        </article>
+        <article class="game" data-genre="6">
+          <span class="tag">さがす・あつめる</span>
+          <h3>大量破壊</h3>
+          <p>好きなだけ壊して置ける(PvPなし)。元からあるブロックを一番多く壊した人が勝ち。</p>
+          <div class="facts"><span>2人から</span><span>約3分</span></div>
+        </article>
+        <article class="game" data-genre="6">
+          <span class="tag">さがす・あつめる</span>
+          <h3>宝探し</h3>
+          <p>館に隠された宝を探して拾う。いちばん多く集めた人が勝ち。</p>
+          <div class="facts"><span>2人から</span><span>約5分</span></div>
+        </article>
+        <article class="game" data-genre="6">
+          <span class="tag">さがす・あつめる</span>
+          <h3>釣り大会</h3>
+          <p>家具や建材の形をした魚を50種から釣り上げろ。レアほど高得点。釣った魚は /nh showoff で自慢できる(1人でも遊べる)</p>
+          <div class="facts"><span>1人でも遊べる</span><span>約5分</span></div>
+        </article>
+        <article class="game" data-genre="6">
+          <span class="tag">さがす・あつめる</span>
+          <h3>鉱山ラッシュ</h3>
+          <p>全員で同じ鉱山を掘って鉱石をコインに。ツルハシ強化・範囲掘り・ダイナマイトで稼ぎ、稼いだ総額で競う。溶岩とゴールドラッシュに注意。</p>
+          <div class="facts"><span>1人でも遊べる</span><span>約5分</span></div>
+        </article>
+        <article class="game" data-genre="7">
+          <span class="tag">練習</span>
+          <h3>エイム道場</h3>
+          <p>上空の射撃場で的を撃つ・叩く1人用の練習。弓・近接・狙撃の3モード。連続命中でコンボ、スコアは自己ベスト更新を狙える。</p>
+          <div class="facts"><span>1人でも遊べる</span></div>
+        </article>
+        <article class="game" data-genre="7">
+          <span class="tag">練習</span>
+          <h3>橋掛け練習</h3>
+          <p>島から島へ橋を掛けるタイム計測の練習。真っすぐ・斜め・斜め上、距離は最大70。何度でも挑戦できる。</p>
+          <div class="facts"><span>1人でも遊べる</span></div>
+        </article>
+        <article class="game" data-genre="7">
+          <span class="tag">練習</span>
+          <h3>着地練習</h3>
+          <p>高い所から飛び降りて、水バケツ・梯子・馬・ボートで着地。成功で+1点、失敗は台に戻る。</p>
+          <div class="facts"><span>1人でも遊べる</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="last">
+    <div class="wrap">
+      <h2>遊ぶ時間はDiscordでお知らせ中</h2>
+      <p>その日のイベントの内容と時間は、Discordで毎日お知らせしています。</p>
+      <a class="btn discord" href="https://discord.gg/DU7TWrMWDf" target="_blank" rel="noopener">Discordに参加する</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>88番ゲート</span>
+    <span>このサイトは非公式のコミュニティサイトであり、Mojang・Microsoftとは関係ありません。</span>
+  </div>
+</footer>
+<script>
+(function () {
+  var chips = document.querySelectorAll("#genre-chips .chip");
+  var cards = document.querySelectorAll("#game-list .game");
+  var count = document.getElementById("game-count");
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      chips.forEach(function (x) { x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+      var g = c.dataset.g, n = 0;
+      cards.forEach(function (card) {
+        var show = g === "all" || card.dataset.genre === g;
+        card.hidden = !show; if (show) n++;
+      });
+      count.textContent = n + "種類を表示中";
+    });
+  });
+})();
+</script>
+</body>
+</html>
