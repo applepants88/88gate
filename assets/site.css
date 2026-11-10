@@ -177,6 +177,14 @@ footer .wrap { padding-block: 20px; display: flex; flex-direction: column; gap: 
 }
 
 /* ===== 下層ページ共通 ===== */
+.camp0 { background: #4fc04f; } .camp1 { background: #e8483f; } .camp2 { background: #b35cff; }
+.role .tag { display: inline-flex; align-items: center; gap: 6px; }
+.role ul { font-size: 14.5px; line-height: 1.7; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.role ul li { padding-left: 14px; position: relative; }
+.role ul li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 6px; background: var(--line); }
+.campgroup { display: flex; flex-direction: column; gap: 16px; }
+.campgroup h3 { font-size: 24px; display: flex; align-items: center; gap: 10px; }
+.campgroup h3 small { font-family: var(--body); font-size: 14px; font-weight: 700; color: var(--muted); }
 a.chip { text-decoration: none; display: inline-block; }
 a.chip[aria-current="page"] { background: var(--ink); color: var(--panel); }
 .rankgroup { display: flex; flex-direction: column; gap: 14px; }
