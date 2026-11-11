@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="kTEINydzXrShrmA8DtcJlD6YaGJW11rbeYn1IBeX26Y">
+<title>投稿デスク | 88番ゲート</title>
+<meta name="description" content="88番ゲート運営用の投稿文作成ページ。">
+<meta property="og:title" content="投稿デスク | 88番ゲート">
+<meta property="og:description" content="88番ゲート運営用の投稿文作成ページ。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://applepants88.github.io/88gate/desk.html">
+<meta property="og:site_name" content="88番ゲート">
+<meta property="og:locale" content="ja_JP">
+<link rel="canonical" href="https://applepants88.github.io/88gate/desk.html">
+<meta property="og:image" content="https://applepants88.github.io/88gate/assets/mascot.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script data-goatcounter="https://applepants88.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="40" height="40"><span>88番ゲート</span></a>
+    <nav class="nav" aria-label="メニュー">
+      <a href="index.html">トップ</a><a href="nandemo.html">何でもハウス</a><a href="life.html">生活サーバー</a><a href="jinrou.html">人狼</a><a href="items.html">アイテム図鑑</a><a href="join.html">入り方</a>
+      <a class="btn discord small" href="https://discord.gg/DU7TWrMWDf" target="_blank" rel="noopener">Discordに参加</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="pagehead">
+    <div class="wrap">
+      <p class="crumb">運営用</p>
+      <h1>投稿デスク</h1>
+      <p class="lead">出したい種類にチェックを入れて「投稿文を作る」を押すと、サイトへのリンク付きの投稿文ができます。「Xで投稿」を押すと、文が入った状態でXの投稿画面が開きます。</p>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap desk">
+      <fieldset class="kinds">
+        <legend>作る投稿</legend>
+        <label><input type="checkbox" value="item" checked> アイテム紹介</label>
+        <label><input type="checkbox" value="game" checked> ミニゲーム紹介</label>
+        <label><input type="checkbox" value="role"> 人狼の役職紹介</label>
+        <label><input type="checkbox" value="join"> 参加のよびかけ</label>
+        <label><input type="checkbox" value="event"> 今日のイベント告知</label>
+      </fieldset>
+      <div class="evt" id="evt" hidden>
+        <label>イベント名 <input type="text" id="ev-name" placeholder="例: 人狼"></label>
+        <label>開始時間 <input type="text" id="ev-time" placeholder="例: 21時"></label>
+      </div>
+      <button class="btn" type="button" id="make">投稿文を作る</button>
+      <div id="out" class="posts"></div>
+    </div>
+  </section>
+</main>
+<style>
+.desk { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.kinds { border: 3px solid var(--ink); background: var(--panel); padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 10px 22px; font-weight: 700; }
+.kinds legend { padding: 0 6px; font-size: 13px; }
+.kinds label, .evt label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.kinds input { width: 20px; height: 20px; }
+.evt { display: flex; flex-wrap: wrap; gap: 10px 20px; font-weight: 700; font-size: 14px; }
+.evt input { font: inherit; padding: 6px 10px; border: 3px solid var(--ink); background: var(--panel); color: var(--ink); width: 11em; }
+.posts { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+.post { border: 3px solid var(--ink); background: var(--panel); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.post h3 { font-size: 16px; display: flex; justify-content: space-between; gap: 10px; }
+.post h3 small { font-family: var(--body); font-size: 13px; color: var(--muted); }
+.post h3 small.over { color: #e8483f; }
+.post textarea { font: inherit; font-size: 15px; line-height: 1.7; width: 100%; min-height: 11em; padding: 10px; border: 2px solid var(--line); background: transparent; color: var(--ink); resize: vertical; }
+.post .acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.post .acts button, .post .acts a { font: inherit; font-size: 14px; font-weight: 700; padding: 8px 14px; border: 3px solid var(--ink); background: var(--panel); color: var(--ink); cursor: pointer; text-decoration: none; }
+.post .acts a.go { background: var(--ink); color: var(--panel); }
+</style>
+<footer>
+  <div class="wrap">
+    <span>88番ゲート</span>
+    <span class="social"><a href="https://x.com/applepants88" target="_blank" rel="noopener">X</a><a href="https://www.youtube.com/@applepants88" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@applepants88" target="_blank" rel="noopener">TikTok</a><a href="https://discord.gg/DU7TWrMWDf" target="_blank" rel="noopener">Discord</a></span>
+    <span>このサイトは非公式のコミュニティサイトであり、Mojang・Microsoftとは関係ありません。</span>
+  </div>
+</footer>
+<script>
+(function () {
+  var D = {"games": [["エイム道場", "上空の射撃場で的を撃つ・叩く1人用の練習。弓・近接・狙撃の3モード。連続命中でコンボ、スコアは自己ベスト更新を狙える。"], ["ターゲット暗殺", "自分の標的だけを狙って倒せ。狙われてもいる。標的を倒すと+2点、点が多い人の勝ち。"], ["ベッドウォーズ", "奈落に浮かぶ島でチーム戦。鉱石で装備を買い、ベッドを守って敵のベッドを壊す。ベッドが無いと復活できない。"], ["ベッドウォーズ(本家)", "専用の島マップでチーム戦。鉱石でショップから装備を買い、強化とトラップでベッドを守り、敵のベッドを壊して最後の1チームに。"], ["ビンゴPVP", "4色対抗で5×5のビンゴシートのアイテムを集める。ラインで加点、倒すと持ち物の半分を奪える。"], ["ブロックパーティー", "お題の色以外の床が消える。その色に乗って耐え抜け。"], ["簡易Bolt", "当たれば即死の弓で撃ち合い。矢は無限だが1発ごとに装填が必要。目標キル数を先に取った人の勝ち。"], ["借り物競争", "お題のアイテムを集めて納品箱に入れた順に勝ち。建物は壊せるしチェストも開けられる。動物も少し湧く。"], ["橋掛け練習", "島から島へ橋を掛けるタイム計測の練習。真っすぐ・斜め・斜め上、距離は最大70。何度でも挑戦できる。"], ["ブリッジレース", "限られた羊毛でレーンの虚空に橋をかけてゴールへ。落ちたらスタートからやり直し。"], ["ビルドバトル", "お題に沿って自分の区画に建築。みんなで星5段階で採点して合計点で勝負。"], ["旗取り", "敵の旗を持ち帰って点を取る2チーム戦。旗を持った人が倒れると旗は戻る。"], ["カジノ広場", "チップを持ってカジノへ。スロット・ルーレット・ブラックジャックで増やして、制限時間終了時のチップ数で勝負。ジャックポットの総取りを狙え(チップは試合内だけ)"], ["だるまさんが転んだ鬼ごっこ", "逃げる側は少数。振り向くと(右クリック・CTあり)視界の鬼が固まる。"], ["納品合戦", "赤と青に分かれ、集めたアイテムを自陣の納品ボックスへ。制限時間内に個数が多いチームの勝ち。"], ["大災害", "次々に起きる災害を生き延びろ。地形は壊れ、長引くと下から溶岩が上がり、空(y200)からも溶岩が降ってくる。"], ["エリトラ輪くぐり", "エリトラで空の光る輪を順番にくぐってゴールへ。ロケット花火で加速、中心を通るとボーナス。"], ["偽物探し", "館の家具に混ざった「似て非なる偽物」を叩いて見つけろ。本物を叩くと減点、一番多く見つけた人の勝ち。"], ["火災", "館が木造になり、溶岩から燃え広がる。燃えたら即脱落。逃げ延びて最後まで生き残れ。"], ["釣り大会", "家具や建材の形をした魚を50種から釣り上げろ。レアほど高得点。釣った魚は /nh showoff で自慢できる(1人でも遊べる)"], ["ハイスト", "泥棒は金庫を破って宝をアジトへ。警備は泥棒を殴って捕まえろ。"], ["壁抜け(Hole in the Wall)", "迫る壁の穴に合わせて立ち位置を決めろ。壁に触れたら脱落、1枚抜けるごとに1点。BGM付き。"], ["ホラー脱出", "暗い館で鍵を集めて出口を開け、ゴーストに捕まる前に脱出しろ。"], ["ホットポテト", "爆弾を持ったら爆発前に誰かを殴って渡せ。爆発したら脱落、最後の1人が勝ち。"], ["弓氷鬼", "鬼の矢に当たると凍る。仲間が近くでスニークすると解凍。全員凍ったら鬼の勝ち。"], ["カートレース", "氷の上を走る専用カートで周回レース。加速板とニトロで高速に。スタートラインを3回通ったらゴール。"], ["キングオブザヒル", "光るエリアに1人だけでいると毎秒+1点。エリアは移動する。倒すと+3点、先に目標点か最多得点で勝ち。"], ["着地練習", "高い所から飛び降りて、水バケツ・梯子・馬・ボートで着地。成功で+1点、失敗は台に戻る。"], ["マンハント", "逃走者はエンダードラゴンを倒す(ネザーINモードではネザーに入る)と勝ち。ハンターは追跡コンパスで逃走者を全員倒せば勝ち。通常のワールドで遊ぶ。"], ["大量破壊", "好きなだけ壊して置ける(PvPなし)。元からあるブロックを一番多く壊した人が勝ち。"], ["まねっこ部屋", "お題の家具を館から探して、先にそばへ着いた人が得点。合計が多い人が勝ち。"], ["擬態人々", "NPCの群れに全員が紛れる。鬼は本物を見つけて殴れ。逃げる側はNPCのように動き続けろ。"], ["ミニアンニ", "赤と青に分かれ、クラスの装備で連打PvP。相手のネクサス(エンドストーン)を20回叩けば勝ち。"], ["ミニ隠れ", "隠れる側は極小に。隙間に潜め。鬼に攻撃されたら脱落。"], ["ミニ戦争", "赤vs青の拠点占領戦。4つの兵科、戦車とヘリで3つの拠点とチケットを奪い合う本格戦。"], ["鉱山ラッシュ", "全員で同じ鉱山を掘って鉱石をコインに。ツルハシ強化・範囲掘り・ダイナマイトで稼ぎ、稼いだ総額で競う。溶岩とゴールドラッシュに注意。"], ["指名使命", "本に書かれた使命を果たして10秒耐えた順に勝ち。殺してはならない人を殺すと自分が死ぬ。"], ["鬼ごっこ", "鬼から逃げ切れ。捕まったら鬼になる(増え鬼)"], ["かくれんぼ", "ブロックに変身して隠れろ。鬼に見つかったら負け。"], ["ペイント陣取り", "歩いた床と雪玉が当たった所を自分の色に塗る。最も広く塗った色が勝ち。"], ["パルクール競争", "上空のパルクールコースを駆け抜けろ。落ちてもチェックポイントから再開、先にゴールした人が勝ち。"], ["ピッグパンチ", "会場のどこかに光る豚が現れる。最初に殴った人が+1点、7ラウンドで一番多い人の勝ち。"], ["クイックショット", "フックショットで飛び回り、6連リボルバーで撃ち合え。ヒット・キル・アシストでスコアが増え、デスで減る。"], ["ランダム装備バトル", "ランダムな防具と武器・スキル・消耗品で戦う。倒すと消耗品が増え、最多キルで勝ち。"], ["ランダマイザー", "一定秒ごとにランダムなアイテムが配られる。最後の1人が勝ち。"], ["役職人狼", "31種の役職がある本格人狼。夜の行動・昼の能力・投票で、最後に勝つ陣営を決める。"], ["スカイブロック耐久", "小さな浮島から資源を集めて島を大きく育てよう。橋をかけて奪い合い。時間切れで一番大きい島が勝ち。"], ["爆裂ノックバック相撲", "殴られるほど%が溜まって吹っ飛びやすくなる乱闘。%が上限に達する(か場外へ落ちる)と脱落、最後の1人が勝ち。"], ["スナイパー戦", "弓とクロスボウだけの赤vs青。塔や遮蔽物を使ってヘッドショットを狙え。"], ["サッカー", "赤 vs 青。ダッシュ・ジャンプ・蹴りの強さを使い分けてゴールを奪い合う。左クリックで蹴る。"], ["スプリーフ", "即時破壊のシャベルで雪の床を掘って、相手を落とせ。雪玉で吹き飛ばしもできる。最後まで残った人の勝ち。"], ["チーム対抗戦", "地形を壊し置きできるチームPvP。生き残ったチームが勝ち。"], ["TNTラン", "踏んだ足元が消えていく空中の床を走れ。最後まで落ちなかった人が勝ち。"], ["タワーディフェンス対戦", "赤vs青。モブを買って相手のコアへ送り込み、タワーで迎え撃つ。先に相手のコアを壊した方の勝ち。"], ["toys乱闘", "ランダムな装備で乱闘。制限時間内に最多キルをした人が勝ち。"], ["宝探し", "館に隠された宝を探して拾う。いちばん多く集めた人が勝ち。"], ["トレジャーハント戦", "埋まった宝をコンパスで探してシャベルで掘り、拠点へ持ち帰ろう。持っている人を倒せば宝を奪える。"], ["ウェーブ防衛", "押し寄せるモンスターを弓で撃ち抜く協力戦。倒れた仲間は近くでスニークして救助。"], ["簡易人狼", "人狼・共犯(人狼を知っている)・村人・占い・霊能・ジャッカル。最後に残った陣営の勝ち。"], ["ゾンビ感染", "感染者に殴られると感染して仲間になる。最後まで生き残った人が勝ち。"], ["ゾゾンビッズ", "無限に増えるウェーブのゾンビサバイバル。銃・スキル・パークを買って、全滅するまで戦う。しゃがみで蘇生。"]], "roles": [["村人", "能力なし。議論と裁判で人狼を探す"], ["裁判官", "昼に裁判を開ける"], ["毒使い", "2日に1度「毒」が補充される"], ["ナイスゲッサー", "相手の役職を当てられれば即死させる（昼夜どちらでも）"], ["シェリフ", "2日目以降に「正義の剣」を受け取る"], ["独裁者", "1ゲームに1回「独裁者裁判」を開ける"], ["タフガイ", "人狼の斧による襲撃を1回だけ耐える"], ["聖職者", "毎晩1人を選び、30%で蘇生させる"], ["天秤", "1ゲームに1回「天秤裁判」を開ける"], ["スナイパー", "毎晩、猟兵の弓と貫きの矢を1つずつ受け取る"], ["ぱらぱらごん", "裁判で被告人に選ばれることがない"], ["商人", "毎朝、エメラルドを受け取る"], ["番犬", "初日の夜に「飼い主」を1人選ぶ（役職は分からない）"], ["天使", "2日目の昼からずっと発光する（全員に見える）"], ["ハリネズミ", "死ぬと周りへ即死の棘を撒き散らす"], ["鳥", "壊れないエリトラで滑空できる"], ["ラビットピース", "生存者から無作為に1人選び、武器を1つ奪う"], ["ステーキ屋", "生きているあいだ、毎朝みんなにステーキが配られる"], ["嗅覚の鋭い村人", "エメラルドを払って「レーダー」を使える"], ["神託者", "「神託」で1人を選び、生きているか死んでいるかを言い当てる"], ["光の使者", "開始時に村人陣営の役職からランダムで1つになる"], ["人狼", "夜に人狼の斧で襲撃する"], ["共犯者", "人狼が勝てば勝ち。能力なし"], ["ささやく共犯者", "人狼が勝てば勝ち。最初から人狼と話せる"], ["半人狼", "占いでは「村人」と出る（斧も人狼チャットも無い）"], ["闇の使者", "開始時に人狼陣営の役職からランダムで1つになる"], ["イビルゲッサー", "相手の役職を当てられれば即死させる（昼夜どちらでも）"], ["ギャンブラー人狼", "人狼の一種。斧で人を殺すと40%で斧が戻る"], ["サイコ", "殺そうとした相手が代わりに死ぬ"], ["インビテジブル", "毎晩「透明化」が補充される"], ["チェンジマン", "3日に1度、強制的に夜へ変えるスキルが補充される"], ["狼祭司", "自分だけ「昼でも斧を使える許し」を掛けられる"], ["クリナー", "死体を右クリックすると消せる（何度でも）"], ["ネクロマンサー", "夜に、見た目は同じだが強い骸骨を呼び出せる"], ["情報通", "1日1回、相手の闇市での買い物の履歴を覗ける"], ["いたずらおばけ", "姿を消して、無作為の1人に憑依する"], ["闇狼", "「暗黒領域」で周りの村人陣営を盲目にする"], ["スワッパー", "1日1回「スワップ」で、生きている全員の場所をいっせいに入れ替える"], ["吸血鬼", "生存者全員の血を吸えば乗っ取り勝利"], ["バーサーカー", "能力なし。決められた人数を殺すと追加勝利"], ["ジャッカル", "毎昼「ジャッカルのくわ」を1本受け取る（1回使うと壊れる）"], ["神", "全員の役職が最初から見えている"], ["真・ギャンブラー", "1人を選んでギャンブルできる"], ["てるてる", "裁判で処刑されると、その場で乗っ取り勝利"], ["死神", "2日目以降、1人を選んで殺せる"], ["スリ", "2日目以降、真後ろからのクリックでエメラルドを1個盗む"], ["電波ジャック犯", "毎昼「電波ジャック装置」で1人を選び、通常チャットとVCを封じる"], ["ヤンデレ", "2日目の昼までに好きな人を1人選ぶ（選ばないと死ぬ）"], ["カニバリズム", "死体を右クリックして食べる（少し時間がかかり、周りから見える）"], ["第三の者", "開始時に第三勢力の役職からランダムで1つになる"], ["サイドキック", "ジャッカルの手下。能力は一切ない"]], "slugs": ["melee", "bow", "gun", "magic", "armor", "skill", "ability", "passive", "consumable", "tool", "changer", "charm"], "base": "https://applepants88.github.io/88gate/", "ngames": 61, "nroles": 51}, items = null, R = [], C = [];
+  var KIND = { item: "アイテム紹介", game: "ミニゲーム紹介", role: "人狼の役職紹介", join: "参加のよびかけ", event: "今日のイベント告知" };
+  var JOIN = [
+    "「マイクラ、一緒にやる人いない」って人へ。\n毎日30〜50人が集まってイベントをやっています。VCは任意、ひとり参加も大歓迎。Java版・統合版どちらでもOK。",
+    "スマホ・タブレットの統合版からも、Java版の人と一緒に遊べるマイクラサーバーです。\nミニゲーム60種類以上、毎日イベント開催中。申請なしで誰でも入れます。",
+    "ミニゲーム60種類以上、特殊アイテム2552種の生活サーバー、人狼、バトロワ。\n全部ひとつのマイクラサーバーで遊べます。参加は無料、申請もいりません。"
+  ];
+  function used(k) { try { return JSON.parse(localStorage.getItem("desk-" + k) || "[]"); } catch (e) { return []; } }
+  function mark(k, i, n) { try { var u = used(k); u.push(i); if (u.length >= n) u = []; localStorage.setItem("desk-" + k, JSON.stringify(u)); } catch (e) {} }
+  function pick(k, n) { var u = used(k), i, t = 0; do { i = Math.floor(Math.random() * n); t++; } while (u.indexOf(i) >= 0 && t < 200); mark(k, i, n); return i; }
+  function cut(s, n) { return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+  function url(p) { return D.base + p + "?ref=x"; }
+  function build(k) {
+    if (k === "item") {
+      var it = items[pick("item", items.length)];
+      return "【今日のアイテム】" + it[0] + "(" + R[it[1]] + "・" + C[it[2]] + ")\n" + cut(it[4][0] || "", 70) +
+        "\n\n特殊アイテム" + items.length + "種の図鑑はこちら\n" + url("items-" + D.slugs[it[2]] + ".html") + "\n#マイクラ #マイクラサーバー";
+    }
+    if (k === "game") {
+      var g = D.games[pick("game", D.games.length)];
+      return "【ミニゲーム紹介】" + g[0] + "\n" + cut(g[1], 70) + "\n\n全" + D.ngames + "種の遊び方はこちら\n" + url("nandemo.html") + "\n#マイクラ #マイクラミニゲーム";
+    }
+    if (k === "role") {
+      var r = D.roles[pick("role", D.roles.length)];
+      return "【マイクラ人狼の役職】" + r[0] + "\n" + cut(r[1], 70) + "\n\n全" + D.nroles + "役職の一覧はこちら\n" + url("jinrou.html") + "\n#マイクラ人狼 #マイクラ";
+    }
+    if (k === "join") return JOIN[pick("join", JOIN.length)] + "\n\n入り方はこちら\n" + url("join.html") + "\n#マイクラ参加型 #マイクラサーバー";
+    var n = document.getElementById("ev-name").value.trim() || "○○", t = document.getElementById("ev-time").value.trim() || "○時";
+    return "今夜" + t + "から「" + n + "」開催!\n初めての人も歓迎。Java版・統合版どちらでも参加できます。\n\n入り方はこちら\n" + url("join.html") + "\n#マイクラ参加型 #マイクラ";
+  }
+  // Xの文字数: 全角2・半角1・URLは23として数え、上限280
+  function count(s) { var n = 0; s.replace(/https?:\/\/\S+/g, function () { n += 23; return ""; }).split("").forEach(function (c) { n += c.charCodeAt(0) > 0x10ff ? 2 : 1; }); return n; }
+  function card(k) {
+    var el = document.createElement("div"); el.className = "post";
+    el.innerHTML = '<h3><span></span><small></small></h3><textarea></textarea><div class="acts"><a class="go" target="_blank" rel="noopener">Xで投稿</a><button type="button" data-a="copy">コピー</button><button type="button" data-a="again">別の候補</button></div>';
+    var ta = el.querySelector("textarea"), sm = el.querySelector("small"), go = el.querySelector("a");
+    el.querySelector("span").textContent = KIND[k];
+    function sync() { var c = count(ta.value); sm.textContent = c + " / 280"; sm.className = c > 280 ? "over" : ""; go.href = "https://x.com/intent/post?text=" + encodeURIComponent(ta.value); }
+    function fill() { ta.value = build(k); sync(); }
+    ta.addEventListener("input", sync);
+    el.addEventListener("click", function (ev) {
+      var a = ev.target.getAttribute("data-a");
+      if (a === "again") fill();
+      if (a === "copy") { ta.select(); (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).catch(function () { document.execCommand("copy"); }); ev.target.textContent = "コピーしました"; setTimeout(function () { ev.target.textContent = "コピー"; }, 1500); }
+    });
+    fill(); return el;
+  }
+  var boxes = document.querySelectorAll(".kinds input"), evt = document.getElementById("evt");
+  function evShow() { evt.hidden = !document.querySelector('.kinds input[value="event"]').checked; }
+  boxes.forEach(function (b) { b.addEventListener("change", evShow); }); evShow();
+  document.getElementById("make").addEventListener("click", function () {
+    var out = document.getElementById("out"); out.textContent = "";
+    function run() { boxes.forEach(function (b) { if (b.checked) out.appendChild(card(b.value)); }); }
+    if (items) return run();
+    fetch("assets/items.json").then(function (r) { return r.json(); }).then(function (d) { items = d.items; R = d.rarities; C = d.cats; run(); })
+      .catch(function () { out.textContent = "アイテムのデータを読み込めませんでした。ページを開き直してください。"; });
+  });
+})();
+</script>
+</body>
+</html>
